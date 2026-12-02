@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Link, NavLink, Navigate, useLocation } from 'react-router-dom'
 import { Home } from './pages/Home'
 import { PrivacyPolicy } from './pages/PrivacyPolicy'
 import { TermsAndConditions } from './pages/TermsAndConditions'
@@ -12,81 +13,52 @@ const PAGE_TITLES: Record<string, string> = {
   '/delete-account': 'Account & Data Deletion – ChatPair',
 }
 
-function normalizePath(pathname: string): string {
-  const cleaned = pathname.replace(/\/+$/, '') || '/'
-  return cleaned in PAGE_TITLES ? cleaned : '/'
+function ScrollAndTitle() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[pathname] || PAGE_TITLES['/']
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
 }
 
-export function App() {
-  const [currentPath, setCurrentPath] = useState<string>(() =>
-    normalizePath(window.location.pathname)
-  )
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname))
-    }
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
-
-  useEffect(() => {
-    document.title = PAGE_TITLES[currentPath] || PAGE_TITLES['/']
-    window.scrollTo(0, 0)
-  }, [currentPath])
-
-  const navigate = (path: string) => {
-    const normalized = normalizePath(path)
-    if (normalized !== currentPath) {
-      window.history.pushState({}, '', normalized)
-      setCurrentPath(normalized)
-    }
-  }
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    e.preventDefault()
-    navigate(path)
-  }
-
+function Layout() {
   return (
     <div className="site-wrapper">
+      <ScrollAndTitle />
       <header className="site-header">
         <div className="header-inner">
-          <a href="/" onClick={(e) => handleNavClick(e, '/')} className="brand-logo">
+          <Link to="/" className="brand-logo">
             <span className="brand-name">CHATPAIR</span>
             <span className="brand-sub">Find Your Connection</span>
-          </a>
+          </Link>
           <nav className="site-nav" aria-label="Primary navigation">
-            <a
-              href="/privacy-policy"
-              onClick={(e) => handleNavClick(e, '/privacy-policy')}
-              className={currentPath === '/privacy-policy' ? 'active' : ''}
-            >
+            <NavLink to="/privacy-policy" className={({ isActive }) => (isActive ? 'active' : '')}>
               Privacy Policy
-            </a>
-            <a
-              href="/terms-and-conditions"
-              onClick={(e) => handleNavClick(e, '/terms-and-conditions')}
-              className={currentPath === '/terms-and-conditions' ? 'active' : ''}
+            </NavLink>
+            <NavLink
+              to="/terms-and-conditions"
+              className={({ isActive }) => (isActive ? 'active' : '')}
             >
               Terms &amp; Conditions
-            </a>
-            <a
-              href="/delete-account"
-              onClick={(e) => handleNavClick(e, '/delete-account')}
-              className={currentPath === '/delete-account' ? 'active' : ''}
-            >
+            </NavLink>
+            <NavLink to="/delete-account" className={({ isActive }) => (isActive ? 'active' : '')}>
               Delete Account
-            </a>
+            </NavLink>
           </nav>
         </div>
       </header>
 
       <main className="site-main">
-        {currentPath === '/privacy-policy' && <PrivacyPolicy />}
-        {currentPath === '/terms-and-conditions' && <TermsAndConditions />}
-        {currentPath === '/delete-account' && <DeleteAccount />}
-        {currentPath === '/' && <Home onNavigate={navigate} />}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/delete-account" element={<DeleteAccount />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <footer className="site-footer">
@@ -95,23 +67,22 @@ export function App() {
             <strong>CHATPAIR</strong> &mdash; Find Your Connection
           </div>
           <div className="footer-links">
-            <a href="/privacy-policy" onClick={(e) => handleNavClick(e, '/privacy-policy')}>
-              Privacy Policy
-            </a>
-            <a
-              href="/terms-and-conditions"
-              onClick={(e) => handleNavClick(e, '/terms-and-conditions')}
-            >
-              Terms &amp; Conditions
-            </a>
-            <a href="/delete-account" onClick={(e) => handleNavClick(e, '/delete-account')}>
-              Delete Account
-            </a>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link to="/delete-account">Delete Account</Link>
             <a href="mailto:contact@qikkspace.com">Support: contact@qikkspace.com</a>
           </div>
         </div>
       </footer>
     </div>
+  )
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <Layout />
+    </BrowserRouter>
   )
 }
 

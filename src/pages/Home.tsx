@@ -1,15 +1,7 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
-interface HomeProps {
-  onNavigate: (path: string) => void
-}
-
-export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    e.preventDefault()
-    onNavigate(path)
-  }
-
+export const Home: React.FC = () => {
   return (
     <div className="home-container">
       <section className="hero-section">
@@ -25,35 +17,23 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       <section className="legal-support-section">
         <h2>Legal &amp; Support</h2>
         <div className="cards-grid">
-          <a
-            href="/privacy-policy"
-            onClick={(e) => handleLinkClick(e, '/privacy-policy')}
-            className="nav-card"
-          >
+          <Link to="/privacy-policy" className="nav-card">
             <h3>Privacy Policy</h3>
             <p>Learn how ChatPair collects, uses, stores, shares, and protects your personal information.</p>
             <span className="card-link">Read Privacy Policy &rarr;</span>
-          </a>
+          </Link>
 
-          <a
-            href="/terms-and-conditions"
-            onClick={(e) => handleLinkClick(e, '/terms-and-conditions')}
-            className="nav-card"
-          >
+          <Link to="/terms-and-conditions" className="nav-card">
             <h3>Terms &amp; Conditions</h3>
             <p>Review the rules, eligibility requirements, and community guidelines for using ChatPair.</p>
             <span className="card-link">Read Terms &rarr;</span>
-          </a>
+          </Link>
 
-          <a
-            href="/delete-account"
-            onClick={(e) => handleLinkClick(e, '/delete-account')}
-            className="nav-card"
-          >
+          <Link to="/delete-account" className="nav-card">
             <h3>Delete Account</h3>
             <p>Instructions for permanently deleting your ChatPair account and associated personal data.</p>
             <span className="card-link">Account Deletion &rarr;</span>
-          </a>
+          </Link>
         </div>
 
         <div className="support-box">
