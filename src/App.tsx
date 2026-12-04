@@ -4,6 +4,7 @@ import { Home } from './pages/Home'
 import { PrivacyPolicy } from './pages/PrivacyPolicy'
 import { TermsAndConditions } from './pages/TermsAndConditions'
 import { DeleteAccount } from './pages/DeleteAccount'
+import { ChildPolicy } from './pages/ChildPolicy'
 import './App.css'
 
 const PAGE_TITLES: Record<string, string> = {
@@ -11,6 +12,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/privacy-policy': 'Privacy Policy – ChatPair',
   '/terms-and-conditions': 'Terms & Conditions – ChatPair',
   '/delete-account': 'Account & Data Deletion – ChatPair',
+  '/childpolicy': 'Child Safety Standards – ChatPair',
 }
 
 function ScrollAndTitle() {
@@ -47,6 +49,9 @@ function Layout() {
             <NavLink to="/delete-account" className={({ isActive }) => (isActive ? 'active' : '')}>
               Delete Account
             </NavLink>
+            <NavLink to="/childpolicy" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Child Safety
+            </NavLink>
           </nav>
         </div>
       </header>
@@ -57,6 +62,7 @@ function Layout() {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/delete-account" element={<DeleteAccount />} />
+          <Route path="/childpolicy" element={<ChildPolicy />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
@@ -70,6 +76,7 @@ function Layout() {
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <Link to="/delete-account">Delete Account</Link>
+            <Link to="/childpolicy">Child Safety</Link>
             <a href="mailto:contact@qikkspace.com">Support: contact@qikkspace.com</a>
           </div>
         </div>
